@@ -526,6 +526,197 @@ for (int i = 0; i < 5; i++) {
 💡 **Dica:**  
 Use `Collections.synchronizedList()` e outros métodos utilitários da classe `Collections` para criar versões **thread-safe** de listas, conjuntos e mapas que originalmente não são sincronizados.
 
+### ArrayList
+
+````
+List<Integer> nums = new ArrayList<>();
+
+// Adding
+nums.add(2);
+nums.add(5);
+nums.add(8);
+
+// Retrieving
+System.out.println(nums.get(0));
+
+// Indexed for loop iteration
+for (int i = 0; i < nums.size(); i++) {
+    System.out.println(nums.get(i));
+}
+
+nums.remove(nums.size() - 1);
+nums.remove(0); // VERY slow
+
+for (Integer value : nums) {
+    System.out.println(value);
+}
+````
+### HashMap
+
+````
+Map<Integer, String> m = new HashMap<>();
+m.put(5, "Five");
+m.put(8, "Eight");
+m.put(6, "Six");
+m.put(4, "Four");
+m.put(2, "Two");
+
+// Retrieving
+System.out.println(m.get(6));
+
+// Lambda forEach
+m.forEach((key, value) -> {
+    String msg = key + ": " + value;
+    System.out.println(msg);
+});
+````
+
+### HashSet
+
+````
+Set<String> set = new HashSet<>();
+if (set.isEmpty()) {
+    System.out.println("Empty!");
+}
+
+set.add("dog");
+set.add("cat");
+set.add("mouse");
+set.add("snake");
+set.add("bear");
+
+if (set.contains("cat")) {
+    System.out.println("Contains cat");
+}
+
+set.remove("cat");
+for (String element : set) {
+    System.out.println(element);
+}
+````
+
+### ArrayDeque
+
+````
+Deque<String> a = new ArrayDeque<>();
+
+// Using add()
+a.add("Dog");
+
+// Using addFirst()
+a.addFirst("Cat");
+
+// Using addLast()
+a.addLast("Horse");
+
+// [Cat, Dog, Horse]
+System.out.println(a);
+
+// Access element
+System.out.println(a.peek());
+
+// Remove element
+System.out.println(a.pop());
+````
+
+## Misc 
+
+| Modificador   | Classe | Pacote | Subclasse | Mundo (outros pacotes) |
+|----------------|:------:|:-------:|:----------:|:----------------------:|
+| `public`       | ✅     | ✅      | ✅         | ✅                     |
+| `protected`    | ✅     | ✅      | ✅         | ❌                     |
+| *(sem modificador)* | ✅ | ✅      | ❌         | ❌                     |
+| `private`      | ✅     | ❌      | ❌         | ❌                     |
+
+---
+
+### 🧭 Explicação rápida
+
+- **`public`** → acessível de qualquer lugar.  
+- **`protected`** → acessível dentro do mesmo pacote e por subclasses (mesmo em outros pacotes).  
+- ***(sem modificador) / package-private*** → acessível apenas dentro do mesmo pacote.  
+- **`private`** → acessível apenas dentro da própria classe.  
+
+---
+
+💡 **Dica:**  
+Usar o modificador correto ajuda a manter o **encapsulamento** e proteger a integridade dos dados no seu código Java.
+
+### Regular expressions
+
+````
+String text = "I am learning Java";
+// Removing All Whitespace
+text.replaceAll("\\s+", "");
+
+// Splitting a String
+text.split("\\|");
+text.split(Pattern.quote("|"));
+````
+
+### Keywords
+
+|   |   |   |   |   |   |
+|---|---|---|---|---|---|
+| `abstract` | `continue` | `for` | `new` | `switch` | `assert` |
+| `default` | `goto` | `package` | `synchronized` | `boolean` | `do` |
+| `if` | `private` | `this` | `break` | `double` | `implements` |
+| `protected` | `throw` | `byte` | `else` | `import` | `public` |
+| `throws` | `case` | `enum` | `instanceof` | `return` | `transient` |
+| `catch` | `extends` | `int` | `short` | `try` | `char` |
+| `final` | `interface` | `static` | `void` | `class` | `finally` |
+| `long` | `strictfp` | `volatile` | `const` | `float` | `native` |
+| `super` | `while` |   |   |   |   |
+
+---
+
+### Math Methods
+
+| Método | Descrição |
+|---------|------------|
+| `Math.max(a, b)` | Retorna o **maior** valor entre `a` e `b`. |
+| `Math.min(a, b)` | Retorna o **menor** valor entre `a` e `b`. |
+| `Math.abs(a)` | Retorna o **valor absoluto** de `a`. |
+| `Math.sqrt(a)` | Retorna a **raiz quadrada** de `a`. |
+| `Math.pow(a, b)` | Retorna `a` elevado à potência `b`. |
+| `Math.round(a)` | Retorna o **inteiro mais próximo** de `a`. |
+| `Math.sin(ang)` | Retorna o **seno** de `ang` (em radianos). |
+| `Math.cos(ang)` | Retorna o **cosseno** de `ang` (em radianos). |
+| `Math.tan(ang)` | Retorna a **tangente** de `ang` (em radianos). |
+| `Math.asin(ang)` | Retorna o **arco-seno** de `ang` (em radianos). |
+| `Math.log(a)` | Retorna o **logaritmo natural (base e)** de `a`. |
+| `Math.toDegrees(rad)` | Converte um ângulo em **radianos** para **graus**. |
+| `Math.toRadians(deg)` | Converte um ângulo em **graus** para **radianos**. |
+
+---
+
+### 💡 Exemplo de uso
+
+```java
+public class ExemploMath {
+    public static void main(String[] args) {
+        double a = 9.0;
+        double b = 4.0;
+
+        System.out.println("Maior: " + Math.max(a, b));
+        System.out.println("Raiz quadrada: " + Math.sqrt(a));
+        System.out.println("a^b: " + Math.pow(a, b));
+        System.out.println("Seno de 90°: " + Math.sin(Math.toRadians(90)));
+    }
+}
+````
+
+## try/catch/finally
+
+````
+try {
+
+} catch (Exception e){
+  e.printStackTrace();
+} finally {
+  System.out.println("Always printed");
+}
+````
 
 
 
